@@ -45,7 +45,7 @@ We will decide the cases of a change before its code, and we will review a chang
 
 - **A review without criteria.** It finds what the reviewer happens to notice, and it adds code to answer each finding.
 - **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a defect that fits none of them.
-- **A skill for each tool.** groundwork would then hold a file for every agent, and name the tools of the day. The two places serve Claude Code and the agents that follow the convention of the standard.
+- **A skill for each tool.** groundwork would then hold a file for each agent, and change with them. Two places hold the same file: one for Claude Code, one for the convention that the other agents share.
 - **A fixed number of rounds.** It is arbitrary, and it can stop before a real defect is found.
 - **Criteria per language.** They depend on the stack, and groundwork names none.
 - **The criteria left to the tool that reviews.** The tool does not know the repository, and it changes with the tool.
