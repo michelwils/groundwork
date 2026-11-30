@@ -34,7 +34,7 @@ These rules come from [ADR 0007](docs/adr/0007-ai-assisted-changes.md).
 - The principles for the logs and the diagnostic of an application are in [ADR 0015](docs/adr/0015-logs-and-diagnostic-of-an-application.md).
 <!-- /groundwork -->
 <!-- groundwork:0016 -->
-- Review a change as [ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md) says: look for defects first, name the place and the criterion or the defect of each finding, and for a finding that is not a defect add no code that no decided case asks for.
+- Review a change as [ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md) says: look for defects first, name the place and the criterion or the defect of each finding, and for a finding that is not a defect add no code that no decided case asks for. The skill `review-change` runs this review.
 <!-- /groundwork -->
 <!-- groundwork:0013 -->
 - The licenses accepted for the dependencies are those that the project states, as [ADR 0013](docs/adr/0013-licenses-of-the-dependencies.md) asks.

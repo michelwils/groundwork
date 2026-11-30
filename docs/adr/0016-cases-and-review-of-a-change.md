@@ -29,6 +29,7 @@ We will decide the cases of a change before its code, and we will review a chang
   - one word per thing: the same term names the same notion in the code, in the documentation and in the ADRs.
 - **Findings.** A finding names its place, and its criterion or its defect. A finding that is not a defect is kept only if its fix makes the change simpler or safer to maintain, and a fix that adds code answers a decided case. Defects come first, then the other findings ranked by their effect on the reader. "No finding" is a valid result.
 - **Bound.** A round reviews only what changed since the previous one and does not reverse the decision of a case without a new fact, though a defect in the way a case was handled is still kept. The rounds end when a round keeps no finding, or when a maintainer decides.
+- **Skill.** groundwork provides the skill `review-change`, in `.claude/skills/`, which Claude Code reads, and in `.agents/skills/`, the place that the Agent Skills standard recommends to the other agents. It applies this ADR, by a procedure that names no criterion of its own and reads the ADR. A project whose agent reads neither place applies the ADR by hand.
 - **Other rules.** The rules that the review checklist already holds, such as accuracy of commands, links, wording, security, data and logs, apply as they are and are not repeated here.
 
 ## Consequences
@@ -38,11 +39,13 @@ We will decide the cases of a change before its code, and we will review a chang
 - The criteria stay a judgement. They give a reviewer, a person or an agent, the same questions to ask, and they do not make two reviews give the same result.
 - A finding that is not a defect and that the criteria do not name is not kept, even if it is true. The criteria are changed by an ADR when one is missing.
 - No tool checks them. Only the review applies them.
+- The skill is in two places that must stay identical, a test checks it, and a tool that reads neither place has no skill. What the skill reports is still a judgement, and a person decides what to do with it.
 
 ## Options considered
 
 - **A review without criteria.** It finds what the reviewer happens to notice, and it adds code to answer each finding.
 - **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a defect that fits none of them.
+- **A skill for each tool.** groundwork would then hold a file for each agent, and change with them. Two places hold the same file: one for Claude Code, one for the convention that the other agents share.
 - **A fixed number of rounds.** It is arbitrary, and it can stop before a real defect is found.
 - **Criteria per language.** They depend on the stack, and groundwork names none.
 - **The criteria left to the tool that reviews.** The tool does not know the repository, and it changes with the tool.
