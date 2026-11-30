@@ -156,6 +156,8 @@ CONVENTIONAL = {
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/ISSUE_TEMPLATE/change.md",
     ".github/zizmor.yml",
+    ".claude/skills/review-change/SKILL.md",
+    ".agents/skills/review-change/SKILL.md",
     ".github/workflows/checks.yml",
     ".github/workflows/project-checks.yml",
     ".github/workflows/release.yml",
@@ -197,6 +199,13 @@ class PlacesOfTheFiles(unittest.TestCase):
                 self.assertTrue(
                     path.startswith(".groundwork/"), f"{path} has no conventional name and is not in .groundwork/"
                 )
+
+    def test_the_two_copies_of_the_skill_are_identical(self):
+        copies = []
+        for path in (".claude/skills/review-change/SKILL.md", ".agents/skills/review-change/SKILL.md"):
+            with open(os.path.join(ROOT, path), encoding="utf-8") as handle:
+                copies.append(handle.read())
+        self.assertEqual(copies[0], copies[1])
 
     def test_the_list_of_the_conventional_names_names_only_files_of_the_map(self):
         self.assertEqual(sorted(CONVENTIONAL - self.named()), [])

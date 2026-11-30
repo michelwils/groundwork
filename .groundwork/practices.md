@@ -182,7 +182,8 @@ The ADRs outside the ranges that groundwork reserves, which are its own decision
 
 - Needs: ADR 0003, ADR 0007
 - Files:
-  - none
+  - `.claude/skills/review-change/SKILL.md`
+  - `.agents/skills/review-change/SKILL.md`
 - Shared lines:
   - `CONTRIBUTING.md`
   - `AGENTS.md`

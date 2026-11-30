@@ -23,7 +23,7 @@ Me, as the starting point of my desktop and web applications. The repository is 
 - Principles for the protection of confidential and personal data ([ADR 0011](docs/adr/0011-protection-of-confidential-and-personal-data.md))
 - Principles for responding to an incident ([ADR 0012](docs/adr/0012-responding-to-an-incident.md))
 - Principles for the logs and the diagnostic of an application ([ADR 0015](docs/adr/0015-logs-and-diagnostic-of-an-application.md))
-- Rules for the cases of a change and for the criteria and the bound of its review ([ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md))
+- Rules for the cases of a change and for the criteria and the bound of its review, and a skill that applies them ([ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md))
 - A rule for the licenses of the dependencies, which each project states for itself ([ADR 0013](docs/adr/0013-licenses-of-the-dependencies.md))
 - How a user checks the origin of a release ([ADR 0005](docs/adr/0005-semantic-versioning-and-releases.md))
 - Issue and pull request templates and a review checklist
@@ -205,7 +205,7 @@ The fourth phase, the rules that no tool checks:
 - **ADR 0013**, licenses of the dependencies. The project writes the licenses it accepts. Check by review.
 - **ADR 0014**, protecting the files of groundwork. It brings `.groundwork/CODEOWNERS.template` and a line of `AGENTS.md`. A protected file is not a locked one, as [ADR 0014](docs/adr/0014-protecting-the-files-of-groundwork-in-a-project.md) says. Copy the template to `.github/CODEOWNERS`, replace `@OWNER` and merge it. When someone other than the maintainer can approve, run `apply_settings.py --code-owner-review`, which requires one approval on every pull request, and add `--last-push-approval` for several reviewers. Check with `python3 .groundwork/scripts/apply_settings.py --dry-run --code-owner-review`, which names the approvals the ruleset would require.
 - **ADR 0015**, logs and diagnostic. The project states in its documentation its fields, the meaning of its levels and how it turns diagnostic on and off. Check by review.
-- **ADR 0016**, cases and review of a change. Lines of `CONTRIBUTING.md` and of `AGENTS.md`. Check by review.
+- **ADR 0016**, cases and review of a change. It brings the skill `review-change`, in `.claude/skills/` and in `.agents/skills/`, and lines of `CONTRIBUTING.md` and of `AGENTS.md`. A project that ignores `.claude/` or `.agents/` in its `.gitignore` receives the files of the skill without tracking them. Check by review.
 
 ### Recording the gaps
 
