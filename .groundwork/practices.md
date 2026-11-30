@@ -178,6 +178,15 @@ The ADRs outside the ranges that groundwork reserves, which are its own decision
   - `CONTRIBUTING.md`
   - `AGENTS.md`
 
+### 0016. [Cases and review of a change](../docs/adr/0016-cases-and-review-of-a-change.md)
+
+- Needs: ADR 0003, ADR 0007
+- Files:
+  - none
+- Shared lines:
+  - `CONTRIBUTING.md`
+  - `AGENTS.md`
+
 ## Shared files
 
 This file belongs to no ADR, and all its lines that belong to an ADR are in a block.

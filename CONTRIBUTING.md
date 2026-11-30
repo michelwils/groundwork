@@ -103,7 +103,7 @@ Write the test of a change of behaviour before the code that makes it pass, and 
 A reviewer, and whoever checks their own work, check:
 
 - each acceptance criterion of the issue against the diff, not against the pull request description
-- the whole text of the pull request and of its issue, read again, so that it says what was decided and keeps nothing that was dropped or changed since
+- the whole text of the pull request, of its issue and of its milestone, read again, so that it says what was decided and keeps nothing that was dropped or changed since
 - contradictions with, and repetitions of, the ADRs, the README and this file
 - the commands that the change documents, by running them
 <!-- groundwork:0008 -->
@@ -124,6 +124,9 @@ A reviewer, and whoever checks their own work, check:
 <!-- /groundwork -->
 <!-- groundwork:0015 -->
 - what the change logs and how it turns diagnostic on, against the principles of [ADR 0015](docs/adr/0015-logs-and-diagnostic-of-an-application.md)
+<!-- /groundwork -->
+<!-- groundwork:0016 -->
+- the cases of the change, decided before its code, and the change against the criteria and the bound of [ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md)
 <!-- /groundwork -->
 - wording that can be read in two ways, or that leaves the reader to guess
 
