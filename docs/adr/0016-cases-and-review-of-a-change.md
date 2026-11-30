@@ -4,9 +4,9 @@
 
 ## Context
 
-A change meets cases that its plan does not always list: at a trust boundary, a file that is missing, a link, a folder, a reserved name. A plan that leaves them out gives simple code, and the review then finds them one by one. Each fix decides a case on the spot, a decision may be reversed in the next round, and a fix may bring a fault that the next round finds. A review by an agent always finds something, so nothing ends the rounds but fatigue.
+A change meets cases that its plan does not always list: at a trust boundary, a file that is missing, a link, a folder, a reserved name. A plan that leaves them out gives simple code, and the review then finds them one by one. Each fix decides a case on the spot, a decision may be reversed in the next round, and a fix may bring a defect that the next round finds. A review by an agent always finds something, so nothing ends the rounds but fatigue.
 
-A review also tends to add code: guards, options, layers. It looks for faults and does not judge what makes a change good for the people who will read and maintain it. The [review checklist](../../CONTRIBUTING.md#review-checklist) lists what to verify, not how to weigh the quality of a change. The criteria depend on neither a language nor a technology stack.
+A review also tends to add code: guards, options, layers. It looks for defects and does not judge what makes a change good for the people who will read and maintain it. The [review checklist](../../CONTRIBUTING.md#review-checklist) lists what to verify, not how to weigh the quality of a change. The criteria depend on neither a language nor a technology stack.
 
 ## Decision
 
@@ -28,13 +28,13 @@ We will decide the cases of a change before its code, and we will review a chang
   - text of the present: it describes what is decided, not the history of the work;
   - one word per thing: the same term names the same notion in the code, in the documentation and in the ADRs.
 - **Findings.** A finding names its place, and its criterion or its defect. A finding that is not a defect is kept only if its fix makes the change simpler or safer to maintain, and a fix that adds code answers a decided case. Defects come first, then the other findings ranked by their effect on the reader. "No finding" is a valid result.
-- **Bound.** A round reviews only what changed since the previous one and does not reopen the decided cases. The rounds end when a round keeps no finding, or when a maintainer decides.
+- **Bound.** A round reviews only what changed since the previous one and does not reverse the decision of a case, though a defect in the way a case was handled is still kept. The rounds end when a round keeps no finding, or when a maintainer decides.
 - **Other rules.** The rules that the review checklist already holds, such as accuracy of commands, links, wording, security, data and logs, apply as they are and are not repeated here.
 
 ## Consequences
 
 - A plan that lists the cases costs more at the start, and a case that nobody saw is still found at the review.
-- A review keeps fewer findings that are not defects, and a fix of such a finding that adds code needs a case that justifies it. A defect is kept at any cost in code.
+- A review keeps fewer findings that are not defects, and a fix of such a finding that adds code needs a case that justifies it. A defect is kept even when its fix adds code.
 - The criteria stay a judgement. They give a reviewer, a person or an agent, the same questions to ask, and they do not make two reviews give the same result.
 - A finding that is not a defect and that the criteria do not name is not kept, even if it is true. The criteria are changed by an ADR when one is missing.
 - No tool checks them. Only the review applies them.
@@ -42,7 +42,7 @@ We will decide the cases of a change before its code, and we will review a chang
 ## Options considered
 
 - **A review without criteria.** It finds what the reviewer happens to notice, and it adds code to answer each finding.
-- **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a bug or a security fault that fits none of them.
-- **A fixed number of rounds.** It is arbitrary, and it can stop before a real fault is found.
+- **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a bug or a security defect that fits none of them.
+- **A fixed number of rounds.** It is arbitrary, and it can stop before a real defect is found.
 - **Criteria per language.** They depend on the stack, and groundwork names none.
 - **The criteria left to the tool that reviews.** The tool does not know the repository, and it changes with the tool.
