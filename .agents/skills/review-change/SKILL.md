@@ -10,14 +10,14 @@ Review the target that the user names: a pull request number, a branch, or nothi
 ## Steps
 
 1. Read `docs/adr/0016-cases-and-review-of-a-change.md` and the review checklist in `CONTRIBUTING.md`. They hold the criteria, and this file does not repeat them. If the ADR is missing, stop and say so.
-2. Gather the target. Stop and say so when the pull request, the branch or the issue does not exist.
+2. Gather the target. Stop and say so when the pull request, the branch or the issue that the pull request names does not exist.
    - The diff: `gh pr diff <number>`, or `git diff <default branch>...<branch>`. An empty diff has nothing to review.
-   - The text of the pull request, of the issue it closes, and of the milestone of that issue. Name the one that is missing, such as a pull request with no issue. Without `gh`, review a branch with `git` alone and say that these texts were not reviewed.
+   - The text of the pull request, of the issue it closes, and of the milestone of that issue. A pull request that names no issue, or an issue with no milestone, is reviewed without it: say which one is missing. Without `gh`, stop for a pull request number, and review a branch with `git` alone, saying that these texts were not reviewed.
    - The cases that the plan or the pull request decided.
-3. Look for defects first: a behaviour that is wrong, or a rule of the review checklist that the change breaks.
-4. Judge the code and the documentation by the criteria of the ADR. The documentation is the files of the change and the text of the pull request, of the issue and of the milestone.
+3. Look for defects first, as the section "Defects" of the ADR says.
+4. Judge the code and the documentation by the sections "Code" and "Documentation" of the ADR, which says what the documentation is.
 5. Keep a finding that is not a defect only as the section "Findings" of the ADR says. Leave out generated files and lock files, and name them.
-6. For a round after a first one, review only what changed since, and do not reverse the decision of a case without a new fact.
+6. For a round after a first one, follow the section "Bound" of the ADR.
 
 ## Report
 

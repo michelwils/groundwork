@@ -29,7 +29,7 @@ We will decide the cases of a change before its code, and we will review a chang
   - one word per thing: the same term names the same notion in the code, in the documentation and in the ADRs.
 - **Findings.** A finding names its place, and its criterion or its defect. A finding that is not a defect is kept only if its fix makes the change simpler or safer to maintain, and a fix that adds code answers a decided case. Defects come first, then the other findings ranked by their effect on the reader. "No finding" is a valid result.
 - **Bound.** A round reviews only what changed since the previous one and does not reverse the decision of a case without a new fact, though a defect in the way a case was handled is still kept. The rounds end when a round keeps no finding, or when a maintainer decides.
-- **Skill.** groundwork provides the skill `review-change`, in `.claude/skills/` and in `.agents/skills/`, the two places that agents which follow the Agent Skills standard read. It applies this ADR, by a procedure that names no criterion of its own and reads the ADR. A project whose agent reads neither place applies the ADR by hand.
+- **Skill.** groundwork provides the skill `review-change`, in `.claude/skills/`, which Claude Code reads, and in `.agents/skills/`, the place that the Agent Skills standard recommends to the other agents. It applies this ADR, by a procedure that names no criterion of its own and reads the ADR. A project whose agent reads neither place applies the ADR by hand.
 - **Other rules.** The rules that the review checklist already holds, such as accuracy of commands, links, wording, security, data and logs, apply as they are and are not repeated here.
 
 ## Consequences
@@ -45,7 +45,7 @@ We will decide the cases of a change before its code, and we will review a chang
 
 - **A review without criteria.** It finds what the reviewer happens to notice, and it adds code to answer each finding.
 - **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a defect that fits none of them.
-- **A skill for each tool.** groundwork would then hold a file for every agent, and name the tools of the day. The two places of the standard serve the tools that follow it.
+- **A skill for each tool.** groundwork would then hold a file for every agent, and name the tools of the day. The two places serve Claude Code and the agents that follow the convention of the standard.
 - **A fixed number of rounds.** It is arbitrary, and it can stop before a real defect is found.
 - **Criteria per language.** They depend on the stack, and groundwork names none.
 - **The criteria left to the tool that reviews.** The tool does not know the repository, and it changes with the tool.
