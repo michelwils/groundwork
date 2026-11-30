@@ -13,6 +13,9 @@ Rules for coding agents working on this repository. The rules for every contribu
 <!-- groundwork:0009 -->
 - Write the test of a change of behaviour and see it fail for the expected reason before you write the code ([ADR 0009](docs/adr/0009-test-first-development.md)). Report a test that you could not write first, and why.
 <!-- /groundwork -->
+<!-- groundwork:0016 -->
+- List in your plan the cases that the change meets at its boundaries, and decide each one ([ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md)).
+<!-- /groundwork -->
 
 ## Rules for agents
 
@@ -29,6 +32,9 @@ These rules come from [ADR 0007](docs/adr/0007-ai-assisted-changes.md).
 <!-- /groundwork -->
 <!-- groundwork:0015 -->
 - The principles for the logs and the diagnostic of an application are in [ADR 0015](docs/adr/0015-logs-and-diagnostic-of-an-application.md).
+<!-- /groundwork -->
+<!-- groundwork:0016 -->
+- Review a change against the criteria and the bound of [ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md): name the criterion and the place of each finding, and add no code that no decided case asks for.
 <!-- /groundwork -->
 <!-- groundwork:0013 -->
 - The licenses accepted for the dependencies are those that the project states, as [ADR 0013](docs/adr/0013-licenses-of-the-dependencies.md) asks.

@@ -125,6 +125,9 @@ A reviewer, and whoever checks their own work, check:
 <!-- groundwork:0015 -->
 - what the change logs and how it turns diagnostic on, against the principles of [ADR 0015](docs/adr/0015-logs-and-diagnostic-of-an-application.md)
 <!-- /groundwork -->
+<!-- groundwork:0016 -->
+- the cases of the change, decided before its code, and the change against the criteria and the bound of [ADR 0016](docs/adr/0016-cases-and-review-of-a-change.md)
+<!-- /groundwork -->
 - wording that can be read in two ways, or that leaves the reader to guess
 
 <!-- groundwork:0008 -->

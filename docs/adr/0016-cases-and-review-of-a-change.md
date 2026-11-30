@@ -1,0 +1,45 @@
+# 0016. Cases and review of a change
+
+**Status:** accepted
+
+## Context
+
+A change meets cases that its plan does not always list: at a trust boundary, a file that is missing, a link, a folder, a reserved name. A plan that leaves them out gives simple code, and the review then finds them one by one. Each fix decides a case on the spot, a decision may be reversed in the next round, and a fix may bring a fault that the next round finds. A review by an agent always finds something, so nothing ends the rounds but fatigue.
+
+A review also tends to add code: guards, options, layers. It looks for faults and does not judge what makes a change good for the people who will read and maintain it. The [review checklist](../../CONTRIBUTING.md#review-checklist) lists what to verify, not how to weigh the quality of a change. The criteria depend on neither a language nor a technology stack.
+
+## Decision
+
+We will decide the cases of a change before its code, and we will review a change against criteria made for the people who read and maintain it, with a bound on the rounds.
+
+- **Cases.** The plan of an agent, or the description of the pull request for a person, lists the cases that the change meets at its boundaries, and decides each one: handled, refused with an error, or out of scope. A case found later is decided and recorded in the pull request. A decision is reversed only for a fact that was not known when it was made.
+- **Code.** A review of code judges:
+  - proportion: the smallest change that settles the decided cases, with no generality, option or layer that no case asks for;
+  - readability and intent: names say what, comments say why;
+  - locality: a rule lives in one place, and changing it does not touch many files;
+  - consistency with the repository: the code around it is the reference, not the taste of the reviewer;
+  - robustness: errors are visible and their message says what to do;
+  - tests that read as the specification of the behaviour, not as a mirror of the implementation.
+- **Documentation.** A review of documentation judges:
+  - accuracy: the text matches the code, and its commands were run;
+  - reader and task: the text says who reads it and what that person wants to do, and the answer is found without reading the rest;
+  - one source per fact: a fact is stated once and the other texts link to it;
+  - text of the present: it describes what is decided, not the history of the work.
+- **Findings.** A finding names its criterion and its place. It is kept only if its fix makes the change simpler or safer to maintain, and a fix that adds code answers a decided case. Findings are ranked by their effect on the reader. "No finding" is a valid result.
+- **Bound.** A round reviews only what changed since the previous one and does not reopen the decided cases. The rounds end when a round keeps no finding, or when a maintainer decides.
+- **Other rules.** The rules that the review checklist already holds, such as accuracy of commands, links, wording, security, data and logs, apply as they are and are not repeated here.
+
+## Consequences
+
+- A plan that lists the cases costs more at the start, and a case that nobody saw is still found at the review.
+- A review keeps fewer findings, and a fix that adds code needs a case that justifies it.
+- The criteria stay a judgement. They give a reviewer, a person or an agent, the same questions to ask, and they do not make two reviews give the same result.
+- A finding that the criteria do not name is not kept, even if it is true. The criteria are changed by an ADR when one is missing.
+- No tool checks them. Only the review applies them.
+
+## Options considered
+
+- **A review without criteria.** It finds what the reviewer happens to notice, and it adds code to answer each finding.
+- **A fixed number of rounds.** It is arbitrary, and it can stop before a real fault is found.
+- **Criteria per language.** They depend on the stack, and groundwork names none.
+- **The criteria left to the tool that reviews.** The tool does not know the repository, and it changes with the tool.
