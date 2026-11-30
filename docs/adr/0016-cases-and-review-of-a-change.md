@@ -15,17 +15,18 @@ We will decide the cases of a change before its code, and we will review a chang
 - **Cases.** The plan of an agent, or the description of the pull request for a person, lists the cases that the change meets at its boundaries, and decides each one: handled, refused with an error, or out of scope. A case found later is decided and recorded in the pull request. A decision is reversed only for a fact that was not known when it was made.
 - **Defects.** A review looks for defects first. A defect is a behaviour that is wrong, or a rule of the review checklist, such as security, data or logs, that the change breaks. A defect is always kept, whatever the criteria below say, and its fix may add code. The criteria complete this search and do not replace it.
 - **Code.** A review of code judges:
-  - proportion: the smallest change that settles the decided cases, with no generality, option or layer that no case asks for;
+  - proportion: the smallest change that settles the decided cases and that the issue asks for, with no generality, option or layer that no case asks for, no change unrelated to the issue, and no leftover such as dead code, commented-out code, a debugging trace or a `TODO` that no issue holds;
   - readability and intent: names say what, comments say why;
   - locality: a rule lives in one place, and changing it does not touch many files;
   - consistency with the repository: the code around it is the reference, not the taste of the reviewer;
   - robustness: errors are visible and their message says what to do;
   - tests that read as the specification of the behaviour, not as a mirror of the implementation.
-- **Documentation.** A review of documentation judges:
-  - accuracy: the text matches the code, and its commands were run;
+- **Documentation.** The documentation is the files of the repository and the text of the pull request, of the issue and of the milestone, which are kept up to date as the work changes. A review of documentation judges:
+  - accuracy: the text matches the code, and its commands were run; a change that alters a behaviour, a command or a rule changes in the same pull request the texts that state it;
   - reader and task: the text says who reads it and what that person wants to do, and the answer is found without reading the rest;
   - one source per fact: a fact is stated once and the other texts link to it;
-  - text of the present: it describes what is decided, not the history of the work.
+  - text of the present: it describes what is decided, not the history of the work;
+  - one word per thing: the same term names the same notion in the code, in the documentation and in the ADRs.
 - **Findings.** A finding names its place, and its criterion or its defect. A finding that is not a defect is kept only if its fix makes the change simpler or safer to maintain, and a fix that adds code answers a decided case. Defects come first, then the other findings ranked by their effect on the reader. "No finding" is a valid result.
 - **Bound.** A round reviews only what changed since the previous one and does not reopen the decided cases. The rounds end when a round keeps no finding, or when a maintainer decides.
 - **Other rules.** The rules that the review checklist already holds, such as accuracy of commands, links, wording, security, data and logs, apply as they are and are not repeated here.
