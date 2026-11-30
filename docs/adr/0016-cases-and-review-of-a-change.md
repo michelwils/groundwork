@@ -28,7 +28,7 @@ We will decide the cases of a change before its code, and we will review a chang
   - text of the present: it describes what is decided, not the history of the work;
   - one word per thing: the same term names the same notion in the code, in the documentation and in the ADRs.
 - **Findings.** A finding names its place, and its criterion or its defect. A finding that is not a defect is kept only if its fix makes the change simpler or safer to maintain, and a fix that adds code answers a decided case. Defects come first, then the other findings ranked by their effect on the reader. "No finding" is a valid result.
-- **Bound.** A round reviews only what changed since the previous one and does not reverse the decision of a case, though a defect in the way a case was handled is still kept. The rounds end when a round keeps no finding, or when a maintainer decides.
+- **Bound.** A round reviews only what changed since the previous one and does not reverse the decision of a case without a new fact, though a defect in the way a case was handled is still kept. The rounds end when a round keeps no finding, or when a maintainer decides.
 - **Other rules.** The rules that the review checklist already holds, such as accuracy of commands, links, wording, security, data and logs, apply as they are and are not repeated here.
 
 ## Consequences
@@ -42,7 +42,7 @@ We will decide the cases of a change before its code, and we will review a chang
 ## Options considered
 
 - **A review without criteria.** It finds what the reviewer happens to notice, and it adds code to answer each finding.
-- **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a bug or a security defect that fits none of them.
+- **Criteria alone, with no search for defects.** They judge the quality for the reader, and they would drop a defect that fits none of them.
 - **A fixed number of rounds.** It is arbitrary, and it can stop before a real defect is found.
 - **Criteria per language.** They depend on the stack, and groundwork names none.
 - **The criteria left to the tool that reviews.** The tool does not know the repository, and it changes with the tool.
