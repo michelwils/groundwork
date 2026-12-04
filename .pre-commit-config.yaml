@@ -20,7 +20,7 @@ repos:
         stages: [manual]
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.50.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint
 
@@ -30,7 +30,7 @@ repos:
       - id: editorconfig-checker
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.32.0
+    rev: v1.33.1
     hooks:
       # Audits the workflows for security mistakes, offline so that the result does
       # not depend on a GitHub token that may be set on the machine.
