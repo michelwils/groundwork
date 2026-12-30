@@ -1,6 +1,6 @@
 ---
 name: review-change
-description: Review a change, a branch or a pull request for the people who will read and maintain it, by the criteria of ADR 0016: defects first, then code and documentation, with the text of the pull request, of its issue and of its milestone. Use it when asked to review a change or a pull request, or to run another round of a review.
+description: "Review a change, a branch or a pull request for the people who will read and maintain it, by the criteria of ADR 0016: defects first, then code and documentation, with the text of the pull request, of its issue and of its milestone. Use it when asked to review a change or a pull request, or to run another round of a review."
 ---
 
 # Review a change

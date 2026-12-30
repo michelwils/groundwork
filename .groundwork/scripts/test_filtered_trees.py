@@ -1,4 +1,5 @@
 import ast
+import json
 import os
 import re
 import shutil
@@ -206,6 +207,20 @@ class PlacesOfTheFiles(unittest.TestCase):
             with open(os.path.join(ROOT, path), encoding="utf-8") as handle:
                 copies.append(handle.read())
         self.assertEqual(copies[0], copies[1])
+
+    def test_the_frontmatter_of_the_skill_is_valid_yaml(self):
+        # The standard library has no YAML parser: a value in double quotes is read as JSON, which YAML
+        # contains, and a value without quotes holds nothing that YAML reads as a mapping or a comment.
+        for path in (".claude/skills/review-change/SKILL.md", ".agents/skills/review-change/SKILL.md"):
+            with open(os.path.join(ROOT, path), encoding="utf-8") as handle:
+                frontmatter = handle.read().split("---\n")[1]
+            for line in frontmatter.splitlines():
+                with self.subTest(path=path, line=line):
+                    value = re.fullmatch(r"[a-z-]+: (.+)", line).group(1)
+                    if value.startswith('"'):
+                        self.assertIsInstance(json.loads(value), str)
+                    else:
+                        self.assertNotRegex(value, r":(\s|$)|\s#")
 
     def test_the_list_of_the_conventional_names_names_only_files_of_the_map(self):
         self.assertEqual(sorted(CONVENTIONAL - self.named()), [])
